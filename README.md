@@ -65,7 +65,7 @@ If your MCP host only supports `stdio` subprocesses, use the included zero-depen
 
 ## 3. Inspect & Test Online on Glama
 
-You can browse GoalPrior's live MCP schema on the **[Glama MCP Server Directory](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter)** before configuring a local client:
+You can browse GoalPrior's live MCP schema on the **[Glama MCP Server Directory](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter)** and **[Glama Hosted MCP Connector](https://glama.ai/mcp/connectors/com.goalprior/mcp)** before configuring a local client:
 - Browse all 4 read-only MCP tools, input schemas, and server quality metrics;
 - Test live football probability and team rating queries directly in your browser using the **[Glama Online MCP Inspector](https://glama.ai/mcp/inspector)**.
 
