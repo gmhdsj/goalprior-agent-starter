@@ -1,12 +1,24 @@
 {
-  "name": "goalprior-agent-starter",
-  "version": "2.0.0",
-  "description": "Keyless Streamable HTTP MCP client, stdio bridge, and Polymarket/Kalshi Independent Bayesian Prior starter kit for GoalPrior (625,028 historical football matches, 1995-2026).",
+  "name": "goalprior-mcp",
+  "version": "2.1.0",
+  "description": "Keyless MCP server bridge, Agent Skill (SKILL.md), Claude/Gemini extension & Polymarket/Kalshi Independent Bayesian Prior starter for GoalPrior (625,028 historical football matches, IPF team ratings & SHA-256 seals).",
   "mcpName": "com.goalprior/mcp",
   "type": "module",
   "bin": {
     "goalprior-mcp": "./bin/goalprior-mcp-bridge.mjs"
   },
+  "files": [
+    "bin/",
+    "skills/",
+    ".claude-plugin/",
+    ".mcp.json",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "examples/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "node ./bin/goalprior-mcp-bridge.mjs",
     "example:ts": "node --experimental-strip-types ./examples/polymarket_kalshi_prior.ts",
@@ -14,9 +26,15 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "agent-skills",
+    "claude-code",
+    "gemini-cli-extension",
+    "cursor",
     "football",
     "soccer",
+    "football-analytics",
     "probabilities",
     "dixon-coles",
     "prediction-markets",
@@ -30,6 +48,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/gmhdsj/goalprior-agent-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gmhdsj/goalprior-agent-starter/issues"
   },
   "engines": {
     "node": ">=18.0.0"

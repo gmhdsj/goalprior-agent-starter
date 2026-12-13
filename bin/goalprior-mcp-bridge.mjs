@@ -2,15 +2,31 @@
 /**
  * Zero-dependency stdio <-> Streamable HTTP MCP bridge for GoalPrior (https://goalprior.com/mcp).
  *
- * Modern MCP clients (Claude Code, Cursor, Windsurf, VS Code, Smithery) can connect directly
- * to the keyless remote URL `https://goalprior.com/mcp` without running any local process.
- * This lightweight bridge provides 100% stdio compatibility for older local MCP hosts and
- * container-based MCP inspectors (such as Glama MCP Inspector) with zero npm dependencies.
+ * Usage:
+ *   npx -y goalprior-mcp
+ *
+ * Modern MCP clients (Claude Code, Cursor, Windsurf, VS Code, Gemini CLI) can also connect
+ * directly to the keyless remote URL `https://goalprior.com/mcp`. This zero-dependency stdio
+ * wrapper provides 100% compatibility for stdio-only desktop clients and container scanners.
  */
 
 import readline from "node:readline";
 
+const VERSION = "2.1.0";
 const ENDPOINT = process.env.GOALPRIOR_MCP_URL || "https://goalprior.com/mcp";
+
+const argv = process.argv.slice(2);
+if (argv.includes("--version") || argv.includes("-v")) {
+  process.stdout.write(`goalprior-mcp ${VERSION}\n`);
+  process.exit(0);
+}
+if (argv.includes("--help") || argv.includes("-h")) {
+  process.stdout.write(
+    `goalprior-mcp ${VERSION} — Zero-dependency stdio MCP bridge for ${ENDPOINT}\n` +
+      `Usage: npx -y goalprior-mcp (reads JSON-RPC 2.0 lines from stdin, writes to stdout)\n`,
+  );
+  process.exit(0);
+}
 
 process.stdout.on("error", (err) => {
   if (err && err.code === "EPIPE") process.exit(0);
@@ -52,7 +68,7 @@ rl.on("line", async (line) => {
       headers: {
         "content-type": "application/json",
         accept: "application/json",
-        "user-agent": "goalprior-stdio-bridge/2.0.0",
+        "user-agent": `goalprior-stdio-bridge/${VERSION}`,
       },
       body: JSON.stringify(parsed),
     });
@@ -63,7 +79,6 @@ rl.on("line", async (line) => {
 
     const text = await res.text();
     if (text && text.trim().length > 0) {
-      // Ensure single-line JSON-RPC output over stdout per MCP stdio transport spec
       const compact = JSON.stringify(JSON.parse(text));
       process.stdout.write(compact + "\n");
     }

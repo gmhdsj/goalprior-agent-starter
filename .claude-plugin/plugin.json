@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "goalprior",
+  "version": "2.1.0",
+  "description": "Keyless pure historical football match probabilities (1X2, expected goals λ, FPL Clean Sheet %), pre-match SHA-256 seals, and 31-year IPF team ratings from 625,028 matches.",
+  "author": {
+    "name": "GoalPrior",
+    "url": "https://goalprior.com"
+  },
+  "homepage": "https://goalprior.com",
+  "repository": "https://github.com/gmhdsj/goalprior-agent-starter",
+  "license": "MIT",
+  "keywords": [
+    "football",
+    "soccer",
+    "probabilities",
+    "sports-analytics",
+    "prediction-markets",
+    "polymarket",
+    "kalshi",
+    "fpl",
+    "dixon-coles"
+  ],
+  "mcpServers": {
+    "goalprior": {
+      "type": "http",
+      "url": "https://goalprior.com/mcp"
+    }
+  }
+}

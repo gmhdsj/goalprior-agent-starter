@@ -1,0 +1,11 @@
+{
+  "name": "goalprior",
+  "version": "2.1.0",
+  "description": "Keyless football match probabilities, expected goals (λ), FPL Clean Sheet %, pre-match SHA-256 seals, and 31-year IPF team power ratings from 625,028 historical scores.",
+  "mcpServers": {
+    "goalprior": {
+      "httpUrl": "https://goalprior.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

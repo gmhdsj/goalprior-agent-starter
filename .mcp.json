@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "goalprior": {
+      "type": "http",
+      "url": "https://goalprior.com/mcp"
+    }
+  }
+}

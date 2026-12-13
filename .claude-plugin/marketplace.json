@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "goalprior",
+  "version": "2.1.0",
+  "description": "Official GoalPrior pure historical football probability & IPF team power rating plugin for Claude Code.",
+  "owner": {
+    "name": "GoalPrior",
+    "url": "https://goalprior.com"
+  },
+  "plugins": [
+    {
+      "name": "goalprior",
+      "description": "Keyless football match probabilities (1X2, expected goals λ, FPL Clean Sheet %), SHA-256 pre-match seals, and 31-year IPF team power ratings across 625,028 matches.",
+      "version": "2.1.0",
+      "author": {
+        "name": "GoalPrior"
+      },
+      "category": "data-analytics",
+      "source": "./"
+    }
+  ]
+}

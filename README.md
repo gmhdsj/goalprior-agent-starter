@@ -1,8 +1,9 @@
-# GoalPrior MCP & Prediction Market AI Agent Starter (`goalprior-agent-starter`)
+# GoalPrior MCP, Agent Skill & Prediction Market Starter (`goalprior-mcp`)
 
 [![Website](https://img.shields.io/badge/Website-goalprior.com-0284c7)](https://goalprior.com)
-[![MCP Transport](https://img.shields.io/badge/MCP-Streamable_HTTP_(Keyless)-10b981)](https://goalprior.com/mcp)
-[![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI-3.0.3-38bdf8)](https://goalprior.com/openapi.json)
+[![npm package](https://img.shields.io/npm/v/goalprior-mcp?color=cb3837&label=npm%20goalprior-mcp)](https://www.npmjs.com/package/goalprior-mcp)
+[![MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-com.goalprior%2Fmcp-10b981)](https://registry.modelcontextprotocol.io/v0/servers?search=goalprior)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-npx_skills_add-8b5cf6)](https://skills.sh)
 [![Glama MCP](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter/badge)](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -12,16 +13,20 @@ Because **zero commercial price feeds are ever ingested**, GoalPrior serves as a
 
 ---
 
-## 1. Connect in 10 Seconds — Keyless Remote Streamable HTTP (`/mcp`)
+## 1. Connect Any AI Agent in 10 Seconds (Zero API Keys)
 
-No API key, no registration, and no local runtime installation required. Point any Streamable HTTP MCP client directly to **`https://goalprior.com/mcp`**:
-
-### Claude Code (CLI)
+### A. Agent Skill (`Claude Code`, `Cursor`, `Codex`, `Windsurf`, `Copilot`, `OpenClaw`)
 ```bash
-claude mcp add --transport http goalprior https://goalprior.com/mcp
+npx skills add gmhdsj/goalprior-agent-starter
 ```
 
-### Cursor / Windsurf / VS Code / Claude Desktop (`mcp.json`)
+### B. Direct Streamable HTTP MCP (Remote, Zero Install)
+Point any Streamable HTTP MCP client directly to **`https://goalprior.com/mcp`**:
+```bash
+# Claude Code CLI
+claude mcp add --transport http goalprior https://goalprior.com/mcp
+```
+Or in `mcp.json` (Cursor / Windsurf / VS Code / Cline / Roo Code / LobeChat):
 ```json
 {
   "mcpServers": {
@@ -32,17 +37,34 @@ claude mcp add --transport http goalprior https://goalprior.com/mcp
 }
 ```
 
-### Legacy `stdio`-Only MCP Clients (Zero-Dependency Local Bridge)
-If your MCP host only supports `stdio` subprocesses, use the included zero-dependency Node.js (>=18) bridge:
+### C. `npx` Zero-Dependency `stdio` MCP Package (`Claude Desktop`, `Cline`, `Cherry Studio`, `Continue`, `Zed`)
 ```json
 {
   "mcpServers": {
     "goalprior": {
       "command": "npx",
-      "args": ["-y", "github:gmhdsj/goalprior-agent-starter"]
+      "args": ["-y", "goalprior-mcp"]
     }
   }
 }
+```
+
+### D. Claude Code Native Plugin & Google Gemini CLI Extension
+```bash
+# Claude Code Plugin Marketplace (bundles remote /mcp + SKILL.md)
+/plugin marketplace add gmhdsj/goalprior-agent-starter
+/plugin install goalprior@goalprior
+
+# Google Gemini CLI Extension
+gemini extensions install https://github.com/gmhdsj/goalprior-agent-starter
+
+# DeepSeek Harness (dsh) Native Plugin
+dsh plugin --profile web add dsh-goalprior
+```
+
+### E. Python / `uvx` Zero-Dependency Bridge & Client
+```bash
+uvx --from git+https://github.com/gmhdsj/goalprior-agent-starter goalprior-mcp
 ```
 
 ---
@@ -92,11 +114,12 @@ node --experimental-strip-types examples/polymarket_kalshi_prior.ts
 
 ---
 
-## 5. Additional Discovery & Reference Endpoints
+## 5. Multi-Protocol AI & LLM Discovery Endpoints
 
 - **Interactive Web Workbench & `6×6` Heatmap**: [https://goalprior.com](https://goalprior.com)
+- **Live Featured Schedule & Top 25 IPF Rankings for LLMs**: [https://goalprior.com/llms-full.txt](https://goalprior.com/llms-full.txt) · [https://goalprior.com/llms.txt](https://goalprior.com/llms.txt)
+- **A2A Agent Card & Agent Skills Discovery**: [https://goalprior.com/.well-known/agent-card.json](https://goalprior.com/.well-known/agent-card.json) · [https://goalprior.com/.well-known/agent-skills/index.json](https://goalprior.com/.well-known/agent-skills/index.json)
+- **MCP Server Card & OpenAPI 3.0.3 Spec**: [https://goalprior.com/.well-known/mcp/server-card.json](https://goalprior.com/.well-known/mcp/server-card.json) · [https://goalprior.com/openapi.json](https://goalprior.com/openapi.json)
 - **Mathematical Whitepaper & 93,577-Match Blind Benchmark**: [https://goalprior.com/methodology](https://goalprior.com/methodology)
 - **Stateless Shin (1993) De-vig & Implied-$\lambda$ Solver**: [https://goalprior.com/shin-calculator](https://goalprior.com/shin-calculator)
-- **OpenAPI 3.0.3 Spec (ChatGPT Actions Ready)**: [https://goalprior.com/openapi.json](https://goalprior.com/openapi.json)
-- **LLM & Agent Context Index**: [https://goalprior.com/llms.txt](https://goalprior.com/llms.txt) · [https://goalprior.com/.well-known/mcp/server-card.json](https://goalprior.com/.well-known/mcp/server-card.json)
 - **Zero-Cookie Privacy Policy**: [https://goalprior.com/privacy](https://goalprior.com/privacy)

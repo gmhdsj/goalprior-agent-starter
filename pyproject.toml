@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goalprior-mcp"
+version = "2.1.0"
+description = "Zero-dependency Python MCP stdio bridge and client for GoalPrior (625,028 historical football matches, IPF team ratings & pre-match SHA-256 seals)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "GoalPrior" }]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "football",
+  "soccer",
+  "sports-analytics",
+  "probabilities",
+  "dixon-coles",
+  "prediction-markets",
+  "polymarket",
+  "kalshi",
+  "fpl",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://goalprior.com"
+Repository = "https://github.com/gmhdsj/goalprior-agent-starter"
+Documentation = "https://goalprior.com/llms-full.txt"
+
+[project.scripts]
+goalprior-mcp = "goalprior_mcp.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+
+[tool.setuptools.packages.find]
+where = ["python"]
