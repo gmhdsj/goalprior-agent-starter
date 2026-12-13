@@ -1,0 +1,38 @@
+{
+  "name": "goalprior-agent-starter",
+  "version": "2.0.0",
+  "description": "Keyless Streamable HTTP MCP client, stdio bridge, and Polymarket/Kalshi Independent Bayesian Prior starter kit for GoalPrior (625,028 historical football matches, 1995-2026).",
+  "mcpName": "com.goalprior/mcp",
+  "type": "module",
+  "bin": {
+    "goalprior-mcp": "./bin/goalprior-mcp-bridge.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/goalprior-mcp-bridge.mjs",
+    "example:ts": "node --experimental-strip-types ./examples/polymarket_kalshi_prior.ts",
+    "example:py": "python3 ./examples/polymarket_kalshi_prior.py"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "football",
+    "soccer",
+    "probabilities",
+    "dixon-coles",
+    "prediction-markets",
+    "polymarket",
+    "kalshi",
+    "bayesian-prior",
+    "sports-analytics",
+    "fpl"
+  ],
+  "homepage": "https://goalprior.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gmhdsj/goalprior-agent-starter.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

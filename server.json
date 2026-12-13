@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.goalprior/mcp",
+  "title": "GoalPrior Football Match Probabilities & Team Ratings",
+  "description": "Keyless football probabilities & IPF ratings from 625k historical scores with SHA-256 seals.",
+  "version": "2.0.0",
+  "websiteUrl": "https://goalprior.com",
+  "icons": [
+    {
+      "src": "https://goalprior.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/gmhdsj/goalprior-agent-starter",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://goalprior.com/mcp"
+    }
+  ]
+}
