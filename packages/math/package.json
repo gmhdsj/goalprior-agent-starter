@@ -1,0 +1,68 @@
+{
+  "name": "@goalprior/math",
+  "version": "2.2.0",
+  "description": "Zero-dependency football probability math kernel & client: 16x16 Dixon-Coles matrix, 5-method Shin (1993) de-vig solver, 2D Newton implied-lambda & Clean Sheet % solver, and GoalPrior API client.",
+  "type": "module",
+  "main": "./dist/mod.js",
+  "types": "./dist/mod.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/mod.d.ts",
+      "default": "./dist/mod.js"
+    },
+    "./devig": {
+      "types": "./dist/devig.d.ts",
+      "default": "./dist/devig.js"
+    },
+    "./dixon-coles": {
+      "types": "./dist/dixon_coles.d.ts",
+      "default": "./dist/dixon_coles.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "jsr.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "football",
+    "soccer",
+    "dixon-coles",
+    "shin-1993",
+    "probabilities",
+    "sports-analytics",
+    "prediction-markets",
+    "polymarket",
+    "kalshi",
+    "bayesian-prior",
+    "fpl",
+    "clean-sheet",
+    "poisson",
+    "goalprior",
+    "mcp"
+  ],
+  "homepage": "https://goalprior.com/shin-calculator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gmhdsj/goalprior-agent-starter.git",
+    "directory": "packages/math"
+  },
+  "bugs": {
+    "url": "https://github.com/gmhdsj/goalprior-agent-starter/issues"
+  },
+  "author": "GoalPrior Lab <gmhdsj@gmail.com> (https://goalprior.com)",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

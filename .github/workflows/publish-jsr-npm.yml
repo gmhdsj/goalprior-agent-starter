@@ -1,0 +1,108 @@
+name: Publish @goalprior/math to JSR (& Optional npm OIDC)
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - "jsr-v*"
+      - "math-v*"
+  workflow_dispatch:
+    inputs:
+      publish_jsr:
+        description: "Publish @goalprior/math to JSR via GitHub OIDC (with Sigstore provenance)"
+        required: false
+        default: true
+        type: boolean
+      publish_npm:
+        description: "Publish @goalprior/math to npm via Trusted Publishing OIDC (enable after linking on npmjs.com)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate:
+    name: Compile TypeScript, Verify Math & JSR Fast-Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Compile ESM + isolatedDeclarations & run math parity assertions
+        working-directory: packages/math
+        run: |
+          npx -y typescript tsc -p tsconfig.json
+          node --input-type=module -e '
+            import * as gp from "./dist/mod.js";
+            const norm = gp.shinDevig([0.51, 0.27, 0.26]);
+            if (Math.abs(norm.methods.shin.probs.reduce((a, b) => a + b, 0) - 1.0) > 1e-5) {
+              throw new Error("Shin normalization sum failed");
+            }
+            const mat = gp.dixonColesMatrix(1.72, 0.98, { rho: -0.11 });
+            if (mat.length !== 16 || Math.abs(mat.flat().reduce((a, b) => a + b, 0) - 1.0) > 1e-9) {
+              throw new Error("Dixon-Coles 16x16 matrix normalization failed");
+            }
+            const inv = gp.invert1x2WithCleanSheets(0.52, 0.23);
+            if (Math.abs(inv.probs_1x2.home - 0.52) > 1e-4) {
+              throw new Error("2D Newton-Raphson lambda inversion failed");
+            }
+            console.log("Verified @goalprior/math version:", gp.PACKAGE_VERSION);
+          '
+          npx -y jsr publish --dry-run
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: math-dist
+          path: packages/math/dist/
+
+  jsr-publish:
+    name: Publish @goalprior/math to JSR (OIDC + Provenance)
+    needs: build-and-validate
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_jsr }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Publish to JSR with Sigstore Provenance
+        working-directory: packages/math
+        run: npx -y jsr publish
+
+  npm-publish:
+    name: Publish @goalprior/math to npm (OIDC Trusted Publisher)
+    needs: build-and-validate
+    if: ${{ (github.event_name == 'push' && startsWith(github.ref_name, 'math-v')) || (github.event_name == 'workflow_dispatch' && inputs.publish_npm) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: math-dist
+          path: packages/math/dist/
+
+      - name: Ensure latest npm CLI for OIDC Trusted Publishing & publish
+        working-directory: packages/math
+        run: |
+          npm install -g npm@latest
+          npm publish --access public --provenance

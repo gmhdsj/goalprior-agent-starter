@@ -1,0 +1,20 @@
+{
+  "$schema": "https://jsr.io/schema/config-file.v1.json",
+  "name": "@goalprior/math",
+  "version": "2.2.0",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/mod.ts",
+    "./devig": "./src/devig.ts",
+    "./dixon-coles": "./src/dixon_coles.ts",
+    "./client": "./src/client.ts"
+  },
+  "publish": {
+    "include": [
+      "LICENSE",
+      "README.md",
+      "jsr.json",
+      "src/**/*.ts"
+    ]
+  }
+}

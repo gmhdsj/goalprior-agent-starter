@@ -1,10 +1,12 @@
-# GoalPrior Python Quant SDK, MCP Server & Prediction Market Starter (`goalprior` / `goalprior-mcp`)
+# GoalPrior Python & TypeScript Quant SDK, MCP Server & Prediction Market Starter (`goalprior` / `@goalprior/math` / `goalprior-mcp`)
 
 <!-- mcp-name: com.goalprior/mcp -->
 
 [![Website](https://img.shields.io/badge/Website-goalprior.com-0284c7)](https://goalprior.com)
 [![PyPI package](https://img.shields.io/pypi/v/goalprior?color=3775a9&label=PyPI%20goalprior)](https://pypi.org/project/goalprior/)
-[![npm package](https://img.shields.io/npm/v/goalprior-mcp?color=cb3837&label=npm%20goalprior-mcp)](https://www.npmjs.com/package/goalprior-mcp)
+[![JSR package](https://jsr.io/badges/@goalprior/math)](https://jsr.io/@goalprior/math)
+[![npm math](https://img.shields.io/npm/v/@goalprior/math?color=cb3837&label=npm%20%40goalprior%2Fmath)](https://www.npmjs.com/package/@goalprior/math)
+[![npm mcp](https://img.shields.io/npm/v/goalprior-mcp?color=cb3837&label=npm%20goalprior-mcp)](https://www.npmjs.com/package/goalprior-mcp)
 [![MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-com.goalprior%2Fmcp-10b981)](https://registry.modelcontextprotocol.io/v0/servers?search=goalprior)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-npx_skills_add-8b5cf6)](https://www.skills.sh/gmhdsj/goalprior-agent-starter)
 [![Glama MCP](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter/badge)](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter)
@@ -52,6 +54,30 @@ prior = fetch_match_prior("Arsenal", "Flamengo")
 if not prior["in_active_schedule"]:
     # Unscheduled cross-confederation matchups automatically return a pre-filled browser sandbox URL:
     print(prior["what_if_sandbox_url"])  # https://goalprior.com/#tab=sandbox&home=...&away=...&src=pypi
+```
+
+### TypeScript / Deno / Cloudflare Workers / Browser Math SDK (`@goalprior/math` — JSR & npm)
+
+`@goalprior/math` ([`packages/math`](./packages/math)) is the zero-dependency TypeScript mathematical kernel (`16×16` Dixon-Coles matrix, 5-method `Shin (1993)` solver, 2D Newton-Raphson implied-$\lambda$ & Clean Sheet % solver, and universal `fetch` client):
+
+```bash
+npx jsr add @goalprior/math
+# or: deno add jsr:@goalprior/math
+# or: npm install @goalprior/math
+```
+
+```ts
+import {
+  dixonColesSummary,
+  fetchMatchPrior,
+  invert1x2WithCleanSheets,
+  shinDevig,
+} from "@goalprior/math";
+
+const norm = shinDevig([0.51, 0.27, 0.26]);
+const implied = invert1x2WithCleanSheets(norm.methods.shin.probs[0], norm.methods.shin.probs[2]);
+const summary = dixonColesSummary(1.72, 0.98, { rho: -0.11 });
+const prior = await fetchMatchPrior("Arsenal", "Flamengo");
 ```
 
 ---
