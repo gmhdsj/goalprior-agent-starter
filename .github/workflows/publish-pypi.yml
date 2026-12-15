@@ -1,0 +1,70 @@
+name: Publish Python Package to PyPI (OIDC Trusted Publisher)
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - "pypi-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & Validate Pure-Stdlib sdist + wheel
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pkg_meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist and wheel & run strict twine check
+        id: pkg_meta
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build --outdir dist/
+          twine check --strict dist/*
+          PYTHONPATH=python python -c '
+          import goalprior
+          res = goalprior.shin_devig([2.05, 3.45, 3.75])
+          assert abs(sum(res["methods"]["shin"]["probs"]) - 1.0) < 1e-5
+          mat = goalprior.dixon_coles_matrix(1.65, 1.12)
+          assert len(mat) == 16 and abs(sum(sum(r) for r in mat) - 1.0) < 1e-9
+          lh, la = goalprior.invert_1x2_to_lambdas(0.50, 0.24)
+          assert 0.5 < lh < 3.5 and 0.3 < la < 3.0
+          print("Smoke checks passed for version:", goalprior.__version__)
+          '
+          VER="$(PYTHONPATH=python python -c 'import goalprior; print(goalprior.__version__)')"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pypi-dist
+          path: dist/
+
+  pypi-publish:
+    name: Publish to Official PyPI via OIDC Trusted Publishing
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/goalprior
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pypi-dist
+          path: dist/
+
+      - name: Publish distribution to PyPI with PEP 740 Digital Attestations
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true

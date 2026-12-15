@@ -1,40 +1,74 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "goalprior-mcp"
-version = "2.1.0"
-description = "Zero-dependency Python MCP stdio bridge and client for GoalPrior (625,028 historical football matches, IPF team ratings & pre-match SHA-256 seals)"
+name = "goalprior"
+version = "2.2.0"
+description = "Zero-dependency football probability & quant toolkit: 31-year IPF match priors, 16x16 Dixon-Coles matrix, 5-method Shin (1993) normalization & keyless MCP stdio bridge."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
-authors = [{ name = "GoalPrior" }]
+authors = [{ name = "GoalPrior Lab", email = "gmhdsj@gmail.com" }]
 keywords = [
-  "mcp",
-  "mcp-server",
   "football",
   "soccer",
   "sports-analytics",
-  "probabilities",
   "dixon-coles",
+  "shin-1993",
+  "probabilities",
   "prediction-markets",
   "polymarket",
   "kalshi",
+  "bayesian-prior",
   "fpl",
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
 ]
 dependencies = []
 
 [project.urls]
 Homepage = "https://goalprior.com"
-Repository = "https://github.com/gmhdsj/goalprior-agent-starter"
+Methodology = "https://goalprior.com/methodology"
+"Empirical Research" = "https://goalprior.com/research"
+"Shin Calculator" = "https://goalprior.com/shin-calculator"
+"MCP Endpoint" = "https://goalprior.com/mcp"
 Documentation = "https://goalprior.com/llms-full.txt"
+Source = "https://github.com/gmhdsj/goalprior-agent-starter"
+Issues = "https://github.com/gmhdsj/goalprior-agent-starter/issues"
 
 [project.scripts]
-goalprior-mcp = "goalprior_mcp.cli:main"
+goalprior = "goalprior.cli:main"
+goalprior-mcp = "goalprior.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "python" }
 
 [tool.setuptools.packages.find]
 where = ["python"]
+include = ["goalprior*", "goalprior_mcp*"]
+
+[tool.setuptools.package-data]
+goalprior = ["py.typed"]
+goalprior_mcp = ["py.typed"]
