@@ -37,7 +37,7 @@ jobs:
       - name: Compile ESM + isolatedDeclarations & run math parity assertions
         working-directory: packages/math
         run: |
-          npx -y typescript tsc -p tsconfig.json
+          npx -y --package=typescript@5.8.3 tsc -p tsconfig.json
           node --input-type=module -e '
             import * as gp from "./dist/mod.js";
             const norm = gp.shinDevig([0.51, 0.27, 0.26]);
