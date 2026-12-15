@@ -3,7 +3,7 @@
   "name": "com.goalprior/mcp",
   "title": "GoalPrior Football Match Probabilities & Team Ratings",
   "description": "Keyless football probabilities & IPF ratings from 625k historical scores with SHA-256 seals.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "websiteUrl": "https://goalprior.com",
   "icons": [
     {
@@ -27,6 +27,14 @@
       "registryType": "npm",
       "identifier": "goalprior-mcp",
       "version": "2.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "goalprior",
+      "version": "2.2.0",
       "transport": {
         "type": "stdio"
       }
