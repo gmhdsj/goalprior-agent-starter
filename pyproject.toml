@@ -52,6 +52,7 @@ dependencies = []
 Homepage = "https://goalprior.com"
 Methodology = "https://goalprior.com/methodology"
 "Empirical Research" = "https://goalprior.com/research"
+"Zenodo Monograph (DOI)" = "https://doi.org/10.5281/zenodo.25238369"
 "Shin Calculator" = "https://goalprior.com/shin-calculator"
 "MCP Endpoint" = "https://goalprior.com/mcp"
 Documentation = "https://goalprior.com/llms-full.txt"

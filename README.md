@@ -3,6 +3,7 @@
 <!-- mcp-name: com.goalprior/mcp -->
 
 [![Website](https://img.shields.io/badge/Website-goalprior.com-0284c7)](https://goalprior.com)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25238369.svg)](https://doi.org/10.5281/zenodo.25238369)
 [![PyPI package](https://img.shields.io/pypi/v/goalprior?color=3775a9&label=PyPI%20goalprior)](https://pypi.org/project/goalprior/)
 [![JSR package](https://jsr.io/badges/@goalprior/math)](https://jsr.io/@goalprior/math)
 [![npm math](https://img.shields.io/npm/v/@goalprior/math?color=cb3837&label=npm%20%40goalprior%2Fmath)](https://www.npmjs.com/package/@goalprior/math)
@@ -181,8 +182,9 @@ node --experimental-strip-types examples/polymarket_kalshi_prior.ts
 
 ---
 
-## 6. Research, Whitepaper & Discovery Endpoints
+## 6. Research, Whitepaper, Academic Citation & Discovery Endpoints
 
+- **CERN Zenodo Academic Technical Monograph & Aggregate Supplement (`DOI`)**: [https://doi.org/10.5281/zenodo.25238369](https://doi.org/10.5281/zenodo.25238369) (Concept DOI: [`10.5281/zenodo.25238368`](https://doi.org/10.5281/zenodo.25238368))
 - **Interactive Web Workbench & `6×6` Heatmap**: [https://goalprior.com](https://goalprior.com)
 - **Mathematical Whitepaper & 93,577-Match Blind Benchmark**: [https://goalprior.com/methodology](https://goalprior.com/methodology)
 - **31-Year Empirical Football Research Stories**: [https://goalprior.com/research](https://goalprior.com/research)
@@ -191,3 +193,15 @@ node --experimental-strip-types examples/polymarket_kalshi_prior.ts
 - **A2A Agent Card & Agent Skills Discovery**: [https://goalprior.com/.well-known/agent-card.json](https://goalprior.com/.well-known/agent-card.json) · [https://goalprior.com/.well-known/agent-skills/index.json](https://goalprior.com/.well-known/agent-skills/index.json)
 - **MCP Server Card & OpenAPI 3.0.3 Spec**: [https://goalprior.com/.well-known/mcp/server-card.json](https://goalprior.com/.well-known/mcp/server-card.json) · [https://goalprior.com/openapi.json](https://goalprior.com/openapi.json)
 - **Zero-Cookie Privacy Policy**: [https://goalprior.com/privacy](https://goalprior.com/privacy)
+
+```bibtex
+@techreport{goalprior_monograph_2026,
+  title       = {GoalPrior: Connected-Graph Iterative Proportional Fitting, Hierarchical Empirical Bayes Shrinkage, Global Home Advantage ($\gamma$) Atlas, and Dixon--Coles ($\rho$) Low-Score Correlation Across 31 Years of Global Football Scores (1995--2026)},
+  author      = {{GoalPrior Quantitative Football Research}},
+  institution = {GoalPrior (goalprior.com)},
+  year        = {2026},
+  month       = {dec},
+  doi         = {10.5281/zenodo.25238369},
+  url         = {https://goalprior.com/methodology}
+}
+```

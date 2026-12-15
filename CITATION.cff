@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use GoalPrior's mathematical models, empirical football research, or SDKs, please cite it using the metadata from this file."
+title: "GoalPrior: Pure Historical Football Score Statistical Rating Engine, Math SDKs & MCP Starter"
+type: software
+authors:
+  - name: "GoalPrior Quantitative Football Research"
+    website: "https://goalprior.com"
+doi: 10.5281/zenodo.25238369
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25238369
+    description: "CERN Zenodo v2.2.0 Technical Monograph & Aggregate Supplement DOI"
+  - type: doi
+    value: 10.5281/zenodo.25238368
+    description: "CERN Zenodo Concept DOI (resolves to latest version)"
+  - type: url
+    value: "https://goalprior.com/methodology"
+    description: "GoalPrior Mathematical Methodology & 93,577-Match Out-of-Sample Blind Benchmark"
+repository-code: "https://github.com/gmhdsj/goalprior-agent-starter"
+url: "https://goalprior.com"
+abstract: "Pure historical football score statistical rating and objective match probability toolkit (Connected-Graph Time-Decayed IPF, Hierarchical Empirical Bayes Shrinkage, 16x16 Dixon-Coles low-score correlation matrix, stateless Shin 1993 de-vigging, damped 2D Newton-Raphson implied-lambda solver, and keyless Streamable HTTP MCP / OpenAPI client) built from 31 years of completed global football matches (1995-2026) with zero commercial market feeds."
+keywords:
+  - "football analytics"
+  - "soccer probability model"
+  - "Dixon-Coles"
+  - "iterative proportional fitting"
+  - "empirical Bayes"
+  - "home advantage"
+  - "Shin 1993"
+  - "prediction markets"
+  - "Model Context Protocol"
+license: MIT
+version: 2.2.0
+date-released: "2026-12-15"
+preferred-citation:
+  type: report
+  title: "GoalPrior: Connected-Graph Iterative Proportional Fitting, Hierarchical Empirical Bayes Shrinkage, Global Home Advantage (γ) Atlas, and Dixon–Coles (ρ) Low-Score Correlation Across 31 Years of Global Football Scores (1995–2026)"
+  authors:
+    - name: "GoalPrior Quantitative Football Research"
+      website: "https://goalprior.com"
+  institution:
+    name: "GoalPrior (goalprior.com)"
+    website: "https://goalprior.com"
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25238369
+  url: "https://goalprior.com/methodology"
