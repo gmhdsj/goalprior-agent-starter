@@ -4,40 +4,53 @@
  *
  * Usage:
  *   npx -y goalprior-mcp
+ *   docker run -i --rm goalprior/mcp
+ *   docker run -i --rm ghcr.io/gmhdsj/goalprior-mcp
  *
  * Modern MCP clients (Claude Code, Cursor, Windsurf, VS Code, Gemini CLI) can also connect
  * directly to the keyless remote URL `https://goalprior.com/mcp`. This zero-dependency stdio
- * wrapper provides 100% compatibility for stdio-only desktop clients and container scanners.
+ * wrapper provides 100% compatibility for stdio-only desktop clients, Docker MCP Toolkit, and
+ * automated container security/catalog scanners.
  */
 
 import readline from "node:readline";
 
-const VERSION = "2.1.0";
+const VERSION = "2.2.0";
 const ENDPOINT = process.env.GOALPRIOR_MCP_URL || "https://goalprior.com/mcp";
+const RUNTIME_AGENT =
+  process.env.GOALPRIOR_RUNTIME === "docker" ? "goalprior-docker-mcp" : "goalprior-stdio-bridge";
 
 const argv = process.argv.slice(2);
-if (argv.includes("--version") || argv.includes("-v")) {
+if (
+  argv.includes("--version") ||
+  argv.includes("-v") ||
+  argv.includes("-V") ||
+  argv[0] === "version"
+) {
   process.stdout.write(`goalprior-mcp ${VERSION}\n`);
   process.exit(0);
 }
-if (argv.includes("--help") || argv.includes("-h")) {
+if (argv.includes("--help") || argv.includes("-h") || argv[0] === "help") {
   process.stdout.write(
     `goalprior-mcp ${VERSION} — Zero-dependency stdio MCP bridge for ${ENDPOINT}\n` +
-      `Usage: npx -y goalprior-mcp (reads JSON-RPC 2.0 lines from stdin, writes to stdout)\n`,
+      `Usage:\n` +
+      `  npx -y goalprior-mcp\n` +
+      `  docker run -i --rm goalprior/mcp\n` +
+      `  docker run -i --rm ghcr.io/gmhdsj/goalprior-mcp\n` +
+      `Reads JSON-RPC 2.0 lines from stdin and writes responses to stdout.\n`,
   );
   process.exit(0);
 }
+
+// Explicit PID 1 signal handlers for instant container stop (`docker stop` / catalog probes)
+process.on("SIGTERM", () => process.exit(0));
+process.on("SIGINT", () => process.exit(0));
 
 process.stdout.on("error", (err) => {
   if (err && err.code === "EPIPE") process.exit(0);
 });
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  crlfDelay: Infinity,
-});
-
-rl.on("line", async (line) => {
+async function handleJsonRpcLine(line) {
   const trimmed = line.trim();
   if (!trimmed) return;
 
@@ -68,7 +81,7 @@ rl.on("line", async (line) => {
       headers: {
         "content-type": "application/json",
         accept: "application/json",
-        "user-agent": `goalprior-stdio-bridge/${VERSION}`,
+        "user-agent": `${RUNTIME_AGENT}/${VERSION}`,
       },
       body: JSON.stringify(parsed),
     });
@@ -96,4 +109,23 @@ rl.on("line", async (line) => {
       );
     }
   }
+}
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  crlfDelay: Infinity,
+});
+
+let pendingQueue = Promise.resolve();
+let inputClosed = false;
+
+rl.on("line", (line) => {
+  pendingQueue = pendingQueue.then(() => handleJsonRpcLine(line));
+});
+
+rl.on("close", () => {
+  inputClosed = true;
+  pendingQueue.finally(() => {
+    if (inputClosed) process.exit(0);
+  });
 });

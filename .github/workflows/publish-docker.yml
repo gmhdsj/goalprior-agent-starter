@@ -1,0 +1,191 @@
+name: Publish Multi-Arch OCI Container Images (GHCR & Docker Hub)
+
+on:
+  release:
+    types: [published]
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "bin/**"
+      - "DOCKERHUB_OVERVIEW.md"
+      - ".github/workflows/publish-docker.yml"
+    tags:
+      - "docker-v*"
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      image_version:
+        description: "Semantic version tag for OCI container image"
+        required: false
+        default: "2.2.0"
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-oci-container-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-verify-and-publish:
+    name: Build Multi-Arch (amd64/arm64), Smoke-Test & Push OCI Images
+    runs-on: ubuntu-latest
+    env:
+      DEFAULT_IMAGE_VERSION: "2.2.0"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve OCI version tags & Docker Hub availability
+        id: vars
+        env:
+          HAS_DOCKERHUB_SECRET: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+          DOCKERHUB_USER_CFG: ${{ vars.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USERNAME || 'goalprior' }}
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.image_version }}" ]]; then
+            VER="${{ inputs.image_version }}"
+          elif [[ "${GITHUB_REF_NAME}" == docker-v* ]]; then
+            VER="${GITHUB_REF_NAME#docker-v}"
+          elif [[ "${GITHUB_REF_NAME}" == v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+          else
+            VER="${DEFAULT_IMAGE_VERSION}"
+          fi
+          MAJOR_MINOR="$(echo "${VER}" | cut -d. -f1,2)"
+          echo "version=${VER}" >> "${GITHUB_OUTPUT}"
+          echo "major_minor=${MAJOR_MINOR}" >> "${GITHUB_OUTPUT}"
+          echo "has_dockerhub=${HAS_DOCKERHUB_SECRET}" >> "${GITHUB_OUTPUT}"
+          echo "dockerhub_user=${DOCKERHUB_USER_CFG}" >> "${GITHUB_OUTPUT}"
+
+          GHCR_REPO="ghcr.io/gmhdsj/goalprior-mcp"
+          TAGS="${GHCR_REPO}:${VER},${GHCR_REPO}:${MAJOR_MINOR},${GHCR_REPO}:latest"
+          if [[ "${HAS_DOCKERHUB_SECRET}" == "true" ]]; then
+            DH_REPO="docker.io/${DOCKERHUB_USER_CFG}/mcp"
+            TAGS="${TAGS},${DH_REPO}:${VER},${DH_REPO}:${MAJOR_MINOR},${DH_REPO}:latest"
+          fi
+          echo "tags=${TAGS}" >> "${GITHUB_OUTPUT}"
+
+      - name: Set up QEMU for multi-arch arm64 emulation
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build local linux/amd64 image & run container smoke + MCP JSON-RPC checks
+        run: |
+          docker buildx build \
+            --platform linux/amd64 \
+            --load \
+            -t goalprior-mcp-ci:smoke \
+            .
+
+          echo "1) Checking OCI ownership label & non-root user..."
+          MCP_LABEL="$(docker image inspect goalprior-mcp-ci:smoke --format '{{ index .Config.Labels "io.modelcontextprotocol.server.name" }}')"
+          IMG_USER="$(docker image inspect goalprior-mcp-ci:smoke --format '{{ .Config.User }}')"
+          if [[ "${MCP_LABEL}" != "com.goalprior/mcp" ]]; then
+            echo "::error::Missing or mismatched io.modelcontextprotocol.server.name label: ${MCP_LABEL}"
+            exit 1
+          fi
+          if [[ "${IMG_USER}" != "node" ]]; then
+            echo "::error::Container must run as non-root 'node' user, got '${IMG_USER}'"
+            exit 1
+          fi
+
+          echo "2) Verifying instant --version and --help exit..."
+          VER_OUT="$(timeout 5s docker run --rm goalprior-mcp-ci:smoke --version)"
+          echo "   --version -> ${VER_OUT}"
+          echo "${VER_OUT}" | grep -q "goalprior-mcp"
+          timeout 5s docker run --rm goalprior-mcp-ci:smoke --help | grep -q "Zero-dependency stdio MCP bridge"
+
+          echo "3) Verifying live stdio JSON-RPC initialize + tools/list roundtrip..."
+          RPC_OUT="$(printf '%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci-docker-smoke","version":"1.0.0"}}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | timeout 20s docker run -i --rm goalprior-mcp-ci:smoke)"
+          echo "${RPC_OUT}" | grep -q '"list_recent_schedule"'
+          echo "${RPC_OUT}" | grep -q '"get_match_probabilities"'
+          echo "${RPC_OUT}" | grep -q '"search_team_or_league"'
+          echo "${RPC_OUT}" | grep -q '"get_power_rankings"'
+          echo "✅ All container smoke & MCP JSON-RPC checks passed!"
+
+      - name: Log in to GitHub Container Registry (ghcr.io)
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Log in to Docker Hub (when DOCKERHUB_TOKEN secret is configured)
+        if: github.event_name != 'pull_request' && steps.vars.outputs.has_dockerhub == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ steps.vars.outputs.dockerhub_user }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & push multi-arch (linux/amd64, linux/arm64) OCI images
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: false
+          sbom: false
+          tags: ${{ steps.vars.outputs.tags }}
+          labels: |
+            io.modelcontextprotocol.server.name=com.goalprior/mcp
+            org.opencontainers.image.version=${{ steps.vars.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          annotations: |
+            index,manifest:io.modelcontextprotocol.server.name=com.goalprior/mcp
+            index,manifest:org.opencontainers.image.source=https://github.com/gmhdsj/goalprior-agent-starter
+            index,manifest:org.opencontainers.image.url=https://goalprior.com
+            index,manifest:org.opencontainers.image.version=${{ steps.vars.outputs.version }}
+            index,manifest:org.opencontainers.image.licenses=MIT
+
+      - name: Sync Docker Hub Short Description & Overview (DOCKERHUB_OVERVIEW.md)
+        if: github.event_name != 'pull_request' && steps.vars.outputs.has_dockerhub == 'true'
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ steps.vars.outputs.dockerhub_user }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ steps.vars.outputs.dockerhub_user }}/mcp
+          short-description: "Keyless football match probabilities, IPF ratings & SHA-256 seals from 625k scores (MCP Server)."
+          readme-filepath: ./DOCKERHUB_OVERVIEW.md
+
+      - name: Verify anonymous public OCI pull & MCP label on ghcr.io
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 - "${{ steps.vars.outputs.version }}" <<'PY'
+          import json, sys, urllib.request
+
+          ver = sys.argv[1]
+          tok_req = urllib.request.Request(
+              "https://ghcr.io/token?service=ghcr.io&scope=repository:gmhdsj/goalprior-mcp:pull"
+          )
+          with urllib.request.urlopen(tok_req, timeout=15) as r:
+              tok = json.loads(r.read().decode())["token"]
+
+          idx_req = urllib.request.Request(
+              f"https://ghcr.io/v2/gmhdsj/goalprior-mcp/manifests/{ver}",
+              headers={
+                  "Authorization": f"Bearer {tok}",
+                  "Accept": "application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json",
+              },
+          )
+          with urllib.request.urlopen(idx_req, timeout=15) as r:
+              idx = json.loads(r.read().decode())
+
+          archs = sorted(
+              f"{m.get('platform', {}).get('os')}/{m.get('platform', {}).get('architecture')}"
+              for m in idx.get("manifests", [])
+          )
+          print("Anonymous GHCR platforms:", archs)
+          assert "linux/amd64" in archs and "linux/arm64" in archs, f"Missing expected platforms: {archs}"
+          PY

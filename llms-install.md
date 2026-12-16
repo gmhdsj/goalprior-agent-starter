@@ -49,6 +49,26 @@ If the host environment requires a local `stdio` command instead of remote HTTP:
 
 *(Fallback before npm mirror propagation: `"args": ["-y", "github:gmhdsj/goalprior-agent-starter"]`)*
 
+## Option 3: Isolated Multi-Arch Docker Container (`stdio`)
+
+```json
+{
+  "mcpServers": {
+    "goalprior": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/gmhdsj/goalprior-mcp:latest"],
+      "disabled": false,
+      "autoApprove": [
+        "list_recent_schedule",
+        "get_match_probabilities",
+        "search_team_or_league",
+        "get_power_rankings"
+      ]
+    }
+  }
+}
+```
+
 ## Verification Test
 
 Call `get_power_rankings` with `{"category": "club", "limit": 5}` or `list_recent_schedule` with `{"status": "scheduled", "limit": 5}` to confirm live connectivity to `https://goalprior.com/mcp`.
