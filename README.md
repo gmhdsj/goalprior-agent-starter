@@ -15,6 +15,8 @@
 [![Glama MCP](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter/badge)](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gmhdsj/goalprior-agent-starter/blob/main/LICENSE)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gmhdsj-goalprior-agent-starter-e2e18d4d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gmhdsj-goalprior-agent-starter-e2e18d4d)
+
 **GoalPrior ([goalprior.com](https://goalprior.com))** is a pure historical football score statistical rating and objective probability engine built exclusively on **625,028 completed global matches (1995–2026)** across **13,762 canonical teams** and **853 competitions** (trilingual `EN` / `zh-CN` / `zh-HK`).
 
 Because **zero commercial price feeds are ever ingested**, GoalPrior serves as a mathematically clean **Independent Bayesian Prior** for **Polymarket / Kalshi prediction market agents**, **FPL (Fantasy Premier League) Clean Sheet & expected-goal ($\lambda$) models**, and quantitative football research—backed by a **93,577-match blind out-of-sample benchmark (`Log-Loss 1.02347`)** and **pre-match `SHA-256` cryptographic seals**.
