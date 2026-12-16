@@ -8,7 +8,8 @@
 [![JSR package](https://jsr.io/badges/@goalprior/math)](https://jsr.io/@goalprior/math)
 [![npm math](https://img.shields.io/npm/v/@goalprior/math?color=cb3837&label=npm%20%40goalprior%2Fmath)](https://www.npmjs.com/package/@goalprior/math)
 [![npm mcp](https://img.shields.io/npm/v/goalprior-mcp?color=cb3837&label=npm%20goalprior-mcp)](https://www.npmjs.com/package/goalprior-mcp)
-[![Container GHCR](https://img.shields.io/badge/Container-ghcr.io%2Fgmhdsj%2Fgoalprior--mcp-2496ed?logo=docker&logoColor=white)](https://github.com/gmhdsj/goalprior-agent-starter/pkgs/container/goalprior-mcp)
+[![Docker Hub](https://img.shields.io/docker/v/goalprior/mcp?sort=semver&logo=docker&logoColor=white&label=Docker%20Hub%20goalprior%2Fmcp&color=2496ed)](https://hub.docker.com/r/goalprior/mcp)
+[![Container GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Fgmhdsj%2Fgoalprior--mcp-2496ed?logo=github&logoColor=white)](https://github.com/gmhdsj/goalprior-agent-starter/pkgs/container/goalprior-mcp)
 [![MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-com.goalprior%2Fmcp-10b981)](https://registry.modelcontextprotocol.io/v0/servers?search=goalprior)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-npx_skills_add-8b5cf6)](https://www.skills.sh/gmhdsj/goalprior-agent-starter)
 [![Glama MCP](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter/badge)](https://glama.ai/mcp/servers/gmhdsj/goalprior-agent-starter)
@@ -118,15 +119,15 @@ uvx --from goalprior goalprior-mcp --version
 npx -y goalprior-mcp --version
 
 # Multi-Arch OCI Container (linux/amd64 & linux/arm64, non-root, zero dependencies)
-docker run --rm ghcr.io/gmhdsj/goalprior-mcp:latest --version
-# Docker Hub mirror (when enabled): docker run --rm goalprior/mcp:latest --version
+docker run --rm goalprior/mcp:latest --version
+# GHCR mirror: docker run --rm ghcr.io/gmhdsj/goalprior-mcp:latest --version
 ```
 ```json
 {
   "mcpServers": {
     "goalprior": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/gmhdsj/goalprior-mcp:latest"]
+      "args": ["run", "-i", "--rm", "goalprior/mcp:latest"]
     }
   }
 }

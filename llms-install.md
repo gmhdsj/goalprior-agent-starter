@@ -56,7 +56,7 @@ If the host environment requires a local `stdio` command instead of remote HTTP:
   "mcpServers": {
     "goalprior": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/gmhdsj/goalprior-mcp:latest"],
+      "args": ["run", "-i", "--rm", "goalprior/mcp:latest"],
       "disabled": false,
       "autoApprove": [
         "list_recent_schedule",
